@@ -143,6 +143,18 @@ assert.equal(element('section').value, '0');
 // Refrain words printed under one verse appear under every verse.
 for (let verse = 0; verse < 5; verse++)
   assert(run(`HYMN.sections[5].lyrics[${verse}].some((l) => l.text === 'praise')`));
+// Third hymn: the meter changes, and the refrain is shared by every verse.
+element('song').value = '2';
+element('song').onchange();
+assert.equal(run('HYMN.id'), 'i-saw-a-maiden');
+assert.equal(run('HYMN.sections.length'), 5);
+assert.equal(run('HYMN.total_beats'), 47);
+assert.equal(run('HYMN.meter'), '4/4, 2/4, 3/4');
+assert(element('staff').innerHTML.includes('Section 1 · F major · 4/4'));
+assert(element('staff').innerHTML.includes('Section 3 · F major · 3/4'));
+assert(element('staff').innerHTML.includes('bar 4 · 2/4'), 'meter change marked at its bar');
+for (let verse = 0; verse < 5; verse++)
+  assert(run(`HYMN.sections[2].lyrics[${verse}].some((l) => l.text === 'son,')`));
 element('song').value = '0';
 element('song').onchange();
 assert.equal(run('HYMN.id'), 'come-thou-fount');

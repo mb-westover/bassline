@@ -208,7 +208,7 @@ function drawHymnSystem(sec, sectionIndex) {
   out += text(
     970,
     22,
-    "Section " + (sectionIndex + 1) + " · " + HYMN.key + " · " + HYMN.meter,
+    "Section " + (sectionIndex + 1) + " · " + HYMN.key + " · " + sec.meter,
     12,
     "#71776e",
     'text-anchor="end"',
@@ -231,7 +231,7 @@ function drawHymnSystem(sec, sectionIndex) {
     out += text(
       134,
       bottom - 28,
-      HYMN.meter_top,
+      sec.meter.split("/")[0],
       23,
       "#203e36",
       'font-family="serif"',
@@ -239,7 +239,7 @@ function drawHymnSystem(sec, sectionIndex) {
     out += text(
       134,
       bottom - 5,
-      HYMN.meter_bottom,
+      sec.meter.split("/")[1],
       23,
       "#203e36",
       'font-family="serif"',
@@ -247,10 +247,11 @@ function drawHymnSystem(sec, sectionIndex) {
   }
   out +=
     '<path d="M 16 64 L 10 64 L 10 314 L 16 314" stroke="#203e36" fill="none"/>';
-  for (const { measure: bar, t } of sec.bars) {
+  for (const { measure: bar, t, meter } of sec.bars) {
     if (t >= win.start && t < win.end) {
       const x = xFor(t);
-      out += text(x, 45, "bar " + bar, 10, "#71776e", 'text-anchor="middle"');
+      const label = "bar " + bar + (meter && t > win.start ? " · " + meter : "");
+      out += text(x, 45, label, 10, "#71776e", 'text-anchor="middle"');
       if (t > win.start) {
         let bx = x - 20;
         out += `<path d="M ${bx} 64 V 112 M ${bx} 266 V 314" stroke="#c1c6b9"/>`;

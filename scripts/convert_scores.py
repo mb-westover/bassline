@@ -24,6 +24,9 @@ def read_part(part, is_lyric_part, lyrics, bars):
         number = measure.get("number")
         if is_lyric_part:
             bars.append(dict(t=base, measure=int(number)))
+            time = measure.find("attributes/time")
+            if time is not None:
+                bars[-1]["meter"] = f'{time.findtext("beats")}/{time.findtext("beat-type")}'
         pos = last = end = 0
         for child in measure:
             if child.tag == "attributes":
@@ -135,6 +138,7 @@ def convert(entry):
         for key, ls in lyrics.items() if not key.endswith("verse0")
     ]
 
+    meters = list(dict.fromkeys(bar["meter"] for bar in bars if "meter" in bar))
     starts = entry["section_starts"]
     assert starts[0] == 0 and all(0 < b - a for a, b in zip(starts, starts[1:] + [total])), starts
     sections = []
@@ -147,20 +151,20 @@ def convert(entry):
                 for e in track if e["t"] < b and e["t"] + e["d"] > a
             ]
 
+        meter = [bar["meter"] for bar in bars if "meter" in bar and bar["t"] <= a][-1]
         sections.append(dict(
-            title=entry["section_titles"][i], start=a, beats=b - a,
+            title=entry["section_titles"][i], start=a, beats=b - a, meter=meter,
             bars=[dict(bar, t=bar["t"] - a) for bar in bars if a <= bar["t"] < b],
             tracks=[cut(t) for t in tracks],
             lyrics=[[dict(l, t=l["t"] - a) for l in ls if a <= l["t"] < b] for ls in verses],
         ))
     attributes = root.find("part/measure/attributes")
-    beats, beat_type = attributes.findtext("time/beats"), attributes.findtext("time/beat-type")
     print(entry["id"], "· beats", total, "· SATB notes", [len(t) for t in tracks], "· verses", len(verses),
           "· bass range", min(e["m"] for e in tracks[3]), max(e["m"] for e in tracks[3]))
     return dict(
         id=entry["id"], title=entry["title"], short_title=entry["short_title"], tune=entry["tune"],
         key=entry["key_label"], fifths=int(attributes.findtext("key/fifths")),
-        meter=f"{beats}/{beat_type}", meter_top=beats, meter_bottom=beat_type,
+        meter=", ".join(meters),
         seconds_per_quarter=entry["seconds_per_quarter"], source=entry["source"],
         total_beats=total, default_verse=entry.get("default_verse", 0),
         verses=[verse_label(i + 1, v) for i, v in enumerate(verses)], sections=sections,

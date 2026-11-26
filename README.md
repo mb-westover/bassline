@@ -18,7 +18,7 @@ The app runs entirely in the browser, with no account, API key, database or back
 
 ## Current features
 
-- Complete SATB scores for **Come, Thou Fount of Every Blessing** (NETTLETON, E-flat major) and **All Creatures of Our God and King** (LASST UNS ERFREUEN, D major), chosen from a menu.
+- Complete SATB scores for **Come, Thou Fount of Every Blessing** (NETTLETON, E-flat major), **All Creatures of Our God and King** (LASST UNS ERFREUEN, D major) and **I Saw a Maiden** (Old Basque Noel, arr. Pettman, F major), chosen from a menu. Time-signature changes are marked at the bar where they happen.
 - Two staves: soprano and alto in treble clef; tenor and bass in bass clef. Lyric syllables align with the shared note timeline. Every verse in the source score is available.
 - Full-hymn playback, a moving playhead, and scrolling between score systems.
 - Click a note, lyric, or position in the score to jump there and continue playback.

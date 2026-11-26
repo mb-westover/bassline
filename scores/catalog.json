@@ -77,6 +77,39 @@
           "end": 72
         }
       ]
+    },
+    {
+      "id": "i-saw-a-maiden",
+      "title": "I Saw a Maiden",
+      "tune": "Old Basque Noel",
+      "file": "i-saw-a-maiden.musicxml",
+      "parts": [
+        "Soprano",
+        "Alto",
+        "Tenor",
+        "Bass"
+      ],
+      "key": "F major",
+      "source": "https://www.cpdl.org/wiki/index.php/I_saw_a_maiden_(Edgar_Pettman)",
+      "copyright_status": "Not confirmed: arrangement by Edgar Pettman (generally recorded as d. 1943); hand transcription of a printed copy. See NOTICE.md",
+      "playable_in_app": true,
+      "short_title": "I Saw a Maiden",
+      "key_label": "F major",
+      "seconds_per_quarter": 0.65,
+      "section_starts": [
+        0,
+        8,
+        17,
+        26,
+        35
+      ],
+      "section_titles": [
+        "I saw a maiden sitting and sing",
+        "She lulled her child a little Lording",
+        "Refrain: Lullay, lullay, my dear son",
+        "Refrain: My sweeting, lullay, lullay",
+        "Refrain: My dear son, my own dear dearing"
+      ]
     }
   ],
   "note": "scripts/convert_scores.py reads this catalog and writes hymn.js for every score with playable_in_app true. Section starts are in quarter notes from the start of the score."

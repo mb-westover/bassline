@@ -19,4 +19,14 @@ The source file was retrieved during development on October 31, 2026 (America/Lo
 Source page:
 https://library.timelesstruths.org/music/All_Creatures_of_Our_God_and_King/
 
-The source page identifies the text and music as public domain. Vaughan Williams died in 1958, so his harmony may still be under copyright outside the United States. The file is stored as downloaded on October 31, 2026 and is not yet playable in the app.
+The source page identifies the text and music as public domain. Vaughan Williams died in 1958, so his harmony may still be under copyright outside the United States. The file is stored as downloaded on October 31, 2026.
+
+## I Saw a Maiden
+
+`scores/i-saw-a-maiden.musicxml` is **I Saw a Maiden**, an Old Basque Noel arranged for four voices by Edgar Pettman, in F major, with five verses and a shared "Lullay" refrain. CPDL lists the arrangement as originally published by H. Freeman & Co.
+
+It is a new hand transcription, made on November 25, 2026, from a photo of a printed copy. It was checked against an independent transcription of the same page and against the melody of a CPDL SAB MIDI file ("arr. for SAB NVH 2015"), which is not bundled.
+
+Pettman is generally recorded as having died in 1943. The arrangement's first publication date has not been confirmed here, so its copyright status, especially outside the United States, should be checked before sharing the score more widely.
+
+CPDL page: https://www.cpdl.org/wiki/index.php/I_saw_a_maiden_(Edgar_Pettman)
